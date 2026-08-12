@@ -1,20 +1,27 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { Image } from 'next/image';
 import { motion } from 'framer-motion';
 
 interface HXAvatarProps {
   src?: string;
   alt?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  name?: string; // For fallback initials
+  name?: string;
   className?: string;
-  ring?: boolean; // Whether to show a ring around the avatar (for online status)
-  ringColor?: string; // Color of the ring (e.g., 'success', 'warning', 'error')
+  ring?: boolean;
+  ringColor?: string;
 }
 
+const sizeMap = {
+  xs: 24,
+  sm: 32,
+  md: 40,
+  lg: 48,
+  xl: 64,
+};
+
 const HXAvatar = React.forwardRef<
-  HTMLElement,
+  HTMLDivElement,
   HXAvatarProps
 >(({ 
   src, 
@@ -23,63 +30,40 @@ const HXAvatar = React.forwardRef<
   name,
   className = '',
   ring = false,
-  ringColor,
+  ringColor = 'primary',
   ...props
 }, ref) => {
-  // Size configuration
-  const sizeConfig = {
-    xs: { width: 16, height: 16, fontSize: 0 },
-    sm: { width: 20, height: 20, fontSize: 0 },
-    md: { width: 24, height: 24, fontSize: 0 },
-    lg: { width: 32, height: 32, fontSize: 0 },
-    xl: { width: 40, height: 40, fontSize: 0 }
-  }[size];
+  const px = sizeMap[size];
 
-  const getInitials = (name: string) => {
-    return name
-      .split(' ')
-      .map((part) => part[0])
-      .join('')
-      .toUpperCase()
-      .slice(0, 2);
-  };
+  const getInitials = (n: string) =>
+    n.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
 
   return (
     <motion.div
-      ref={ref as any}
+      ref={ref}
       className={cn(
-        'flex items-center justify-center overflow-hidden',
-        'border-border/20 bg-muted',
-        'ring ring-offset-2',
-        ring && `ring-${ringColor || 'primary'}/20`,
+        'flex items-center justify-center overflow-hidden rounded-full',
+        'bg-muted',
+        ring && 'ring-2 ring-offset-2 ring-primary/30',
         'transition-all duration-200',
-        'hover:scale-105',
         className,
-        `size-${sizeConfig.width}`
       )}
+      style={{ width: px, height: px }}
       {...props}
     >
       {src ? (
-        <Image
+        <img
           src={src}
-          alt={alt}
-          width={sizeConfig.width}
-          height={sizeConfig.height}
-          className="object-cover"
-          priority
+          alt={alt || name || 'avatar'}
+          className="w-full h-full object-cover"
         />
       ) : (
-        <motion.div
-          className={cn(
-            'flex items-center justify-center',
-            'bg-muted-foreground/10',
-            'text-muted-foreground',
-            `text-[${sizeConfig.fontSize || 0}px]`,
-            'font-semibold'
-          )}
+        <span
+          className="flex items-center justify-center text-muted-foreground font-semibold"
+          style={{ fontSize: px * 0.38 }}
         >
           {name ? getInitials(name) : '?'}
-        </motion.div>
+        </span>
       )}
     </motion.div>
   );

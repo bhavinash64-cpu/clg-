@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Bell, SlidersHorizontal } from 'lucide-react';
 import BottomSheet from '@/components/modals/BottomSheet';
@@ -21,52 +22,41 @@ export default function Header({
   showNotifications = true 
 }: HeaderProps) {
   const isHome = title === 'HostelX';
-  const [notifOpen, setNotifOpen] = React.useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
 
   return (
     <>
       <div
-        className="flex items-center justify-between px-4 py-3 bg-card/90 backdrop-blur-sm border-b border-border/20"
+        className="flex items-center justify-between px-4 py-3 bg-white/90 backdrop-blur-sm border-b border-slate-100"
       >
         {/* Left */}
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          {showBack ? (
-            <HXIconButton
-              variant="outline"
-              size="sm"
-              onClick={onBack}
-              aria-label="Go back"
-            >
-              <SlidersHorizontal size={14} strokeWidth={2} className="text-muted-foreground" />
-            </HXIconButton>
-          ) : (
-            <HXIconButton
-              variant="outline"
-              size="sm"
-              onClick={onBack}
-              aria-label="Open menu"
-            >
-              <SlidersHorizontal size={14} strokeWidth={2} className="text-muted-foreground" />
-            </HXIconButton>
-          )}
+          <HXIconButton
+            variant="outline"
+            size="sm"
+            onClick={onBack}
+            aria-label={showBack ? "Go back" : "Open menu"}
+          >
+            <SlidersHorizontal size={14} strokeWidth={2} className="text-slate-500" />
+          </HXIconButton>
 
           <div className="min-w-0">
             {isHome ? (
               <div className="flex items-baseline gap-1">
-                <span className="text-[var(--text-page-title)] font-[var(--weight-black)] tracking-[var(--tracking-tighter)] text-foreground">
+                <span className="text-[28px] font-black tracking-tighter text-slate-900">
                   Hostel
                 </span>
-                <span className="text-[var(--text-page-title)] font-[var(--weight-black)] tracking-[var(--tracking-tighter)] text-primary">
+                <span className="text-[28px] font-black tracking-tighter text-blue-600">
                   X
                 </span>
               </div>
             ) : (
-              <h1 className="text-[var(--text-section-title)] font-[var(--weight-extrabold)] tracking-[var(--tracking-tight)] text-foreground truncate">
+              <h1 className="text-[20px] font-extrabold tracking-tight text-slate-900 truncate">
                 {title}
               </h1>
             )}
             {subtitle && (
-              <p className="text-[var(--text-metadata)] font-[var(--weight-medium)] text-muted-foreground">
+              <p className="text-[12px] font-medium text-slate-400">
                 {subtitle}
               </p>
             )}
@@ -83,9 +73,8 @@ export default function Header({
               aria-label="Notifications"
               className="relative"
             >
-              <Bell size={15} strokeWidth={1.9} className="text-muted-foreground" />
-              {/* Notification badge */}
-              <div className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-[var(--text-metadata)]">
+              <Bell size={15} strokeWidth={1.9} className="text-slate-500" />
+              <div className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-white text-[10px]">
                 <span className="font-medium">3</span>
               </div>
             </HXIconButton>
@@ -97,7 +86,7 @@ export default function Header({
             onClick={onProfileClick}
             aria-label="Profile"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary text-primary-foreground font-[var(--weight-bold)] text-[var(--text-body)]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-[14px]">
               B
             </span>
           </HXIconButton>
@@ -112,9 +101,8 @@ export default function Header({
           title="Notifications" 
           height="65dvh"
         >
-          {/* Notification items would go here */}
           <div className="p-4">
-            <p className="text-muted-foreground">No notifications</p>
+            <p className="text-slate-400">No notifications</p>
           </div>
         </BottomSheet>
       )}

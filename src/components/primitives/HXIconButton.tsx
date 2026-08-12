@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 
@@ -9,6 +9,7 @@ interface HXIconButtonProps {
   className?: string;
   onClick?: () => void;
   disabled?: boolean;
+  'aria-label'?: string;
 }
 
 const HXIconButton = React.forwardRef<
@@ -23,18 +24,19 @@ const HXIconButton = React.forwardRef<
   disabled = false,
   ...props
 }, ref) => {
-  // Variant definitions
   const variantConfig = {
     primary: {
       bg: 'bg-primary',
       fg: 'text-primary-foreground',
       hover: 'hover:bg-primary/90',
+      border: '',
       disabled: 'disabled:opacity-50 disabled:cursor-not-allowed'
     },
     secondary: {
       bg: 'bg-muted',
       fg: 'text-muted-foreground',
       hover: 'hover:bg-muted/80',
+      border: '',
       disabled: 'disabled:opacity-50 disabled:cursor-not-allowed'
     },
     outline: {
@@ -48,30 +50,15 @@ const HXIconButton = React.forwardRef<
       bg: 'bg-transparent',
       fg: 'text-muted-foreground',
       hover: 'hover:bg-transparent',
+      border: '',
       disabled: 'disabled:opacity-50 disabled:cursor-not-allowed'
     }
   }[variant];
 
-  // Size definitions
   const sizeConfig = {
-    sm: {
-      px: 'px-2',
-      py: 'py-1',
-      text: 'text-xs',
-      icon: 'size-4'
-    },
-    md: {
-      px: 'px-3',
-      py: 'py-1.5',
-      text: 'text-sm',
-      icon: 'size-5'
-    },
-    lg: {
-      px: 'px-4',
-      py: 'py-2',
-      text: 'text-base',
-      icon: 'size-6'
-    }
+    sm: { px: 'px-2', py: 'py-1', text: 'text-xs' },
+    md: { px: 'px-3', py: 'py-1.5', text: 'text-sm' },
+    lg: { px: 'px-4', py: 'py-2', text: 'text-base' }
   }[size];
 
   return (
@@ -79,9 +66,10 @@ const HXIconButton = React.forwardRef<
       ref={ref}
       disabled={disabled}
       onClick={!disabled ? onClick : undefined}
+      whileTap={{ scale: 0.92 }}
       className={cn(
         'flex items-center justify-center gap-1.5 press transition-all duration-200',
-        'rounded-md transition-shadow',
+        'rounded-md',
         variantConfig.bg,
         variantConfig.fg,
         variantConfig.hover,
@@ -92,11 +80,7 @@ const HXIconButton = React.forwardRef<
         sizeConfig.text,
         className
       )}
-      style={{
-        '--tw-shadow': '0 0 #0000',
-        '--tw-shadow-colored': 0 0 #0000,
-        boxShadow: 'var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)',
-      }}
+      {...props}
     >
       {children}
     </motion.button>

@@ -318,12 +318,12 @@ export default function Complaints({ onProfileClick }: { onProfileClick?: () => 
                 size="sm"
                 className="flex-1"
                 onClick={() => setActiveFilter(filter.label)}
-                style={css`
-                  border-width: ${isActive ? '2px' : '1px'};
-                  border-color: ${isActive ? 'var(--color-primary)' : 'var(--color-border)'};
-                  background: ${isActive ? 'var(--color-primary)/5' : 'transparent'};
-                  color: ${isActive ? 'var(--color-primary)' : 'var(--color-muted-foreground)'};
-                `}
+                style={{
+                  borderWidth: isActive ? 2 : 1,
+                  borderColor: isActive ? '#2563EB' : '#E4E8F0',
+                  background: isActive ? 'rgba(37,99,235,0.08)' : 'transparent',
+                  color: isActive ? '#2563EB' : '#64748B',
+                }}
               >
                 {filter.label}
                 <span className="ml-2 text-[var(--text-secondary)] font-[var(--weight-medium)]">

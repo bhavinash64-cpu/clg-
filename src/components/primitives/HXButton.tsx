@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 
@@ -6,39 +6,40 @@ interface HXButtonProps {
   children: ReactNode;
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive';
   size?: 'sm' | 'md' | 'lg';
-  asChild?: boolean;
   disabled?: boolean;
   className?: string;
   onClick?: () => void;
   loading?: boolean;
+  style?: React.CSSProperties;
 }
 
 const HXButton = React.forwardRef<
-  HTMLButtonElement | HTMLElement,
+  HTMLButtonElement,
   HXButtonProps
 >(({ 
   children, 
   variant = 'primary', 
   size = 'md', 
-  asChild = false,
   disabled = false,
   className = '',
   onClick,
   loading = false,
+  style,
   ...props
 }, ref) => {
-  // Variant definitions using design tokens
   const variantConfig = {
     primary: {
       bg: 'bg-primary',
       fg: 'text-primary-foreground',
       hover: 'hover:bg-primary/90',
+      border: '',
       disabled: 'disabled:opacity-50 disabled:cursor-not-allowed'
     },
     secondary: {
       bg: 'bg-muted',
       fg: 'text-muted-foreground',
       hover: 'hover:bg-muted/80',
+      border: '',
       disabled: 'disabled:opacity-50 disabled:cursor-not-allowed'
     },
     outline: {
@@ -52,46 +53,30 @@ const HXButton = React.forwardRef<
       bg: 'bg-transparent',
       fg: 'text-muted-foreground',
       hover: 'hover:bg-muted/5',
+      border: '',
       disabled: 'disabled:opacity-50 disabled:cursor-not-allowed'
     },
     destructive: {
-      bg: 'bg-error',
-      fg: 'text-error-foreground',
-      hover: 'hover:bg-error/90',
+      bg: 'bg-red-600',
+      fg: 'text-white',
+      hover: 'hover:bg-red-700',
+      border: '',
       disabled: 'disabled:opacity-50 disabled:cursor-not-allowed'
     }
   }[variant];
 
-  // Size definitions using design tokens
   const sizeConfig = {
-    sm: {
-      px: 'px-3',
-      py: 'py-1.5',
-      text: 'text-sm',
-      icon: 'size-4'
-    },
-    md: {
-      px: 'px-4',
-      py: 'py-2',
-      text: 'text-base',
-      icon: 'size-5'
-    },
-    lg: {
-      px: 'px-5',
-      py: 'py-2.5',
-      text: 'text-lg',
-      icon: 'size-6'
-    }
+    sm: { px: 'px-3', py: 'py-1.5', text: 'text-sm' },
+    md: { px: 'px-4', py: 'py-2', text: 'text-base' },
+    lg: { px: 'px-5', py: 'py-2.5', text: 'text-lg' }
   }[size];
-
-  const Component = asChild ? 'span' : 'button';
 
   return (
     <motion.button
-      ref={ref as any}
-      as={Component}
+      ref={ref}
       disabled={disabled || loading}
       onClick={!disabled && !loading ? onClick : undefined}
+      whileTap={{ scale: 0.96 }}
       className={cn(
         'flex items-center justify-center gap-2',
         'rounded-xl font-medium transition-all duration-200',
@@ -105,15 +90,11 @@ const HXButton = React.forwardRef<
         sizeConfig.text,
         className
       )}
-      style={{
-        // Use the press haptic from index.css
-        '--tw-scale-x': '1',
-        '--tw-scale-y': '1',
-        transform: 'translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))',
-      }}
+      style={style}
+      {...props}
     >
       {loading ? (
-        <div className="animate-spin h-4 w-4 border-2 border-primary-foreground border-t-transparent rounded-full"></div>
+        <div className="animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full" />
       ) : (
         children
       )}

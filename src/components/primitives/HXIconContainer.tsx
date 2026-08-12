@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 interface HXIconContainerProps {
@@ -9,7 +9,7 @@ interface HXIconContainerProps {
 }
 
 const HXIconContainer = React.forwardRef<
-  HTMLElement,
+  HTMLDivElement,
   HXIconContainerProps
 >(({ 
   children, 
@@ -18,45 +18,19 @@ const HXIconContainer = React.forwardRef<
   className = '',
   ...props
 }, ref) => {
-  // Size definitions
   const sizeConfig = {
-    sm: {
-      size: 'size-6', // 1.5rem = 24px
-    },
-    md: {
-      size: 'size-8', // 2rem = 32px
-    },
-    lg: {
-      size: 'size-10', // 2.5rem = 40px
-    }
+    sm: 'w-6 h-6',
+    md: 'w-8 h-8',
+    lg: 'w-10 h-10',
   }[size];
 
-  // Variant definitions - background colors for icon containers
   const variantConfig = {
-    primary: {
-      bg: 'bg-primary/10',
-      color: 'text-primary',
-    },
-    success: {
-      bg: 'bg-success/10',
-      color: 'text-success',
-    },
-    warning: {
-      bg: 'bg-warning/10',
-      color: 'text-warning',
-    },
-    error: {
-      bg: 'bg-error/10',
-      color: 'text-error',
-    },
-    info: {
-      bg: 'bg-info/10',
-      color: 'text-info',
-    },
-    muted: {
-      bg: 'bg-muted/5',
-      color: 'text-muted-foreground',
-    }
+    primary: { bg: 'bg-blue-50', color: 'text-blue-600' },
+    success: { bg: 'bg-green-50', color: 'text-green-600' },
+    warning: { bg: 'bg-amber-50', color: 'text-amber-600' },
+    error: { bg: 'bg-red-50', color: 'text-red-600' },
+    info: { bg: 'bg-sky-50', color: 'text-sky-600' },
+    muted: { bg: 'bg-slate-100', color: 'text-slate-500' },
   }[variant];
 
   return (
@@ -68,7 +42,7 @@ const HXIconContainer = React.forwardRef<
         'transition-colors duration-200',
         variantConfig.bg,
         variantConfig.color,
-        sizeConfig.size,
+        sizeConfig,
         className
       )}
       {...props}

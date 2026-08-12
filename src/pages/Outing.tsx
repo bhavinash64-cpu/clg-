@@ -326,60 +326,34 @@ export default function Outing({ onProfileClick }: { onProfileClick?: () => void
                   padding: 'var(--spacing-3)' 
                 }}
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg" 
-                     style={{ 
-                       background: request.iconVariant === 'success' ? 'var(--color-success-light)' :
-                                  request.iconVariant === 'warning' ? 'var(--color-warning-light)' :
-                                  request.iconVariant === 'error' ? 'var(--color-error-light)' :
-                                  'var(--color-background)',
-                       border: request.iconVariant === 'success' ? '1px solid var(--color-success)' :
-                              request.iconVariant === 'warning' ? '1px solid var(--color-warning)' :
-                              request.iconVariant === 'error' ? '1px solid var(--color-error)' :
-                              '1px solid var(--color-border)'
-                     }}>
-                  <HXIconContainer 
-                    variant={request.iconVariant as any} 
-                    size="md"
-                    className="flex-shrink-0"
-                  >
-                    {/* In a real app, we'd use lucide icons here */}
-                    <span className="text-[var(--text-display)]">
-                      {request.icon === 'Users' ? '���������������������������������������������������������������������������������������������👥' : 
-                       request.icon === 'GraduationCap' ? '���������������������������������������������������������������������������������������������🎓' : 
-                       request.icon === 'Stethoscope' ? '��������������������������������������������������������������������������������������������⚕������️' : '���������������������������������������������������������������������������������������������📢'}
-                    </span>
-                  </HXIconContainer>
-                  <div className="flex flex-col flex-1 min-w-0">
-                    <p className="text-[var(--text-body)] font-[var(--weight-semibold)] text-foreground">
-                      {request.type}
-                    </p>
-                    <p className="text-[var(--text-secondary)] font-[var(--weight-medium)] text-muted-foreground">
-                      {request.destination}
-                    </p>
-                    <div className="flex items-center gap-2 mt-2">
-                      <div className="h-2 w-2 rounded-full" 
-                           style={{ 
-                             background: request.status === 'Approved' ? 'var(--color-success)' :
-                                        request.status === 'Pending' ? 'var(--color-warning)' :
-                                        'var(--color-error)'
-                           }} />
-                    </p>
-                    <p className="text-[var(--text-metadata)] font-[var(--weight-medium)] 
-                           {request.status === 'Approved' ? 'text-success' :
-                            request.status === 'Pending' ? 'text-warning' :
-                            'text-muted'}">
+                <div className="flex flex-col flex-1 min-w-0">
+                  <p className="text-[14px] font-semibold text-slate-900">
+                    {request.type}
+                  </p>
+                  <p className="text-[12px] font-medium text-slate-500">
+                    {request.destination}
+                  </p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <div className="h-2 w-2 rounded-full" 
+                         style={{ 
+                           background: request.status === 'Approved' ? '#16A34A' :
+                                      request.status === 'Pending' ? '#D97706' :
+                                      '#DC2626'
+                         }} />
+                    <p className="text-[11px] font-semibold text-slate-700">
                       {request.status}
                     </p>
-                    {request.statusDate && (
-                      <div className="flex items-center gap-2 mt-1">
-                        <div className="h-1 w-1 rounded-full" style={{ background: '#94a3b8' }} />
-                        <p className="text-[var(--text-metadata)] font-[var(--weight-medium)] text-muted-foreground">
-                          {request.statusDate}
-                        </p>
-                      </div>
-                    )}
                   </div>
-                </HXCard>
+                  {request.statusDate && (
+                    <div className="flex items-center gap-2 mt-1">
+                      <div className="h-1 w-1 rounded-full bg-slate-400" />
+                      <p className="text-[11px] font-medium text-slate-400">
+                        {request.statusDate}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </HXCard>
             ))}
           </div>
         </motion.div>

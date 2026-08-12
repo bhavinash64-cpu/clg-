@@ -310,22 +310,23 @@ export default function Hostel({ onProfileClick }: { onProfileClick?: () => void
                 >
                   {/* In a real app, we'd use lucide icons here */}
                   <span className="text-[var(--text-display)]">
-                    {update.icon === 'AlertCircle' ? '������⚠' : 
-                     update.icon === 'Movie' ? '�������🎬' : 
-                     update.icon === 'Droplet' ? '�������💧' : 
-                     update.icon === 'Trophy' ? '�������🏆' : '���������📢'}
+                    {update.icon === 'AlertCircle' ? '⚠' : 
+                     update.icon === 'Movie' ? '🎬' : 
+                     update.icon === 'Droplet' ? '💧' : 
+                     update.icon === 'Trophy' ? '🏆' : '📢'}
                   </span>
                 </HXIconContainer>
-                <div className="flex flex-col flex-1 min-w-0">
-                  <p className="text-[var(--text-body)] font-[var(--weight-semibold)] text-foreground">
-                    {update.title}
-                  </p>
-                  <p className="text-[var(--text-secondary)] font-[var(--weight-medium)] text-muted-foreground">
-                    {update.desc}
-                  </p>
-                </div></div>
-              </HXCard>
-          </div>
+              </div>
+              <div className="flex flex-col flex-1 min-w-0">
+                <p className="text-[var(--text-body)] font-[var(--weight-semibold)] text-foreground">
+                  {update.title}
+                </p>
+                <p className="text-[var(--text-secondary)] font-[var(--weight-medium)] text-muted-foreground">
+                  {update.desc}
+                </p>
+              </div>
+            </HXCard>
+          ))}
         </motion.div>
 
         {/* EXPLORE FACILITIES */}
