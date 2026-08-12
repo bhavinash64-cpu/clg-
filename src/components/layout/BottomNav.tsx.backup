@@ -1,0 +1,237 @@
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
+import { LayoutGrid, Banknote, Hotel, Compass, MessageCircleWarning } from 'lucide-react';
+import type { TabId } from '@/types';
+
+interface BottomNavProps {
+  active: TabId;
+  onChange: (tab: TabId) => void;
+}
+
+const NAV = [
+  { id: 'dashboard'  as TabId, label: 'Home',     Icon: LayoutGrid },
+  { id: 'payments'   as TabId, label: 'Pay',       Icon: Banknote },
+  { id: 'hostel'     as TabId, label: 'Hostel',    Icon: Hotel },
+  { id: 'outing'     as TabId, label: 'Outing',    Icon: Compass },
+  { id: 'complaints' as TabId, label: 'Issues',    Icon: MessageCircleWarning },
+];
+
+// CRED-style pill nav: blue pill container, white active pill slides via layoutId
+function PillNav({ active, onChange }: BottomNavProps) {
+  const [visible, setVisible] = useState(true);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const { dir, st } = (e as CustomEvent<{ dir: string; st: number }>).detail;
+      clearTimeout(timerRef.current);
+      if (st < 60) { setVisible(true); return; }
+      if (dir === 'down') {
+        setVisible(false);
+        timerRef.current = setTimeout(() => setVisible(true), 3200);
+      } else {
+        setVisible(true);
+      }
+    };
+    window.addEventListener('hostelx:scroll', handler);
+    return () => { window.removeEventListener('hostelx:scroll', handler); clearTimeout(timerRef.current); };
+  }, []);
+
+  // Always show nav on tab change
+  useEffect(() => { setVisible(true); }, [active]);
+
+  return (
+    <motion.nav
+      aria-label="Main navigation"
+      animate={{ y: visible ? 0 : 120, opacity: visible ? 1 : 0 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 36, mass: 0.7 }}
+      style={{
+        position: 'fixed',
+        bottom: 'max(14px, env(safe-area-inset-bottom, 14px))',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        zIndex: 100,
+        width: 'calc(100% - 32px)',
+        maxWidth: 370,
+      }}
+    >
+      <LayoutGroup id="pill-nav">
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '8px 10px',
+            borderRadius: 999,
+            background: 'linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 40%, #2563eb 70%, #3b5cf6 100%)',
+            boxShadow: '0 20px 60px rgba(29,78,216,0.55), 0 8px 24px rgba(29,78,216,0.40), inset 0 1px 0 rgba(255,255,255,0.18)',
+          }}
+        >
+          {NAV.map(({ id, label, Icon }) => {
+            const isActive = active === id;
+            return (
+              <motion.button
+                key={id}
+                onClick={() => onChange(id)}
+                whileTap={{ scale: 0.86 }}
+                aria-label={label}
+                aria-current={isActive ? 'page' : undefined}
+                style={{
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 6,
+                  padding: isActive ? '9px 16px' : '9px 10px',
+                  borderRadius: 999,
+                  border: 'none',
+                  background: 'none',
+                  cursor: 'pointer',
+                  minWidth: isActive ? 90 : 44,
+                  zIndex: 1,
+                  flexShrink: isActive ? 0 : 1,
+                }}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 500, damping: 34, mass: 0.7 }}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      borderRadius: 999,
+                      background: 'rgba(255,255,255,0.97)',
+                      boxShadow: '0 2px 12px rgba(0,0,0,0.25), 0 1px 3px rgba(0,0,0,0.14)',
+                    }}
+                  />
+                )}
+                <motion.div
+                  animate={{
+                    color: isActive ? '#1d4ed8' : 'rgba(255,255,255,0.72)',
+                    scale: isActive ? 1 : 0.9,
+                  }}
+                  transition={{ duration: 0.2 }}
+                  style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center' }}
+                >
+                  <Icon size={19} strokeWidth={isActive ? 2.4 : 1.75} />
+                </motion.div>
+                <AnimatePresence>
+                  {isActive && (
+                    <motion.span
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 'auto' }}
+                      exit={{ opacity: 0, width: 0 }}
+                      transition={{ duration: 0.18 }}
+                      style={{
+                        position: 'relative',
+                        zIndex: 1,
+                        fontSize: 12.5,
+                        fontWeight: 800,
+                        color: '#1d4ed8',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        letterSpacing: '-0.2px',
+                      }}
+                    >
+                      {label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            );
+          })}
+        </div>
+      </LayoutGroup>
+    </motion.nav>
+  );
+}
+
+// Desktop nav inside phone shell — same CRED pill style
+function DesktopPillNav({ active, onChange }: BottomNavProps) {
+  return (
+    <nav className="shrink-0" style={{ paddingBottom: 22, paddingTop: 10, paddingLeft: 14, paddingRight: 14 }}>
+      <LayoutGroup id="desktop-pill-nav">
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '7px 8px',
+            borderRadius: 999,
+            background: 'linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 40%, #2563eb 70%, #3b5cf6 100%)',
+            boxShadow: '0 12px 36px rgba(29,78,216,0.50), 0 4px 14px rgba(29,78,216,0.36), inset 0 1px 0 rgba(255,255,255,0.18)',
+          }}
+        >
+          {NAV.map(({ id, label, Icon }) => {
+            const isActive = active === id;
+            return (
+              <motion.button
+                key={id}
+                onClick={() => onChange(id)}
+                whileTap={{ scale: 0.88 }}
+                aria-label={label}
+                style={{
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 5,
+                  padding: isActive ? '8px 14px' : '8px 10px',
+                  borderRadius: 999,
+                  border: 'none',
+                  background: 'none',
+                  cursor: 'pointer',
+                  zIndex: 1,
+                  flexShrink: isActive ? 0 : 1,
+                }}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="desktop-active-pill"
+                    transition={{ type: 'spring', stiffness: 500, damping: 34, mass: 0.7 }}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      borderRadius: 999,
+                      background: 'rgba(255,255,255,0.97)',
+                      boxShadow: '0 2px 10px rgba(0,0,0,0.22)',
+                    }}
+                  />
+                )}
+                <motion.div
+                  animate={{ color: isActive ? '#1d4ed8' : 'rgba(255,255,255,0.68)', scale: isActive ? 1 : 0.9 }}
+                  transition={{ duration: 0.18 }}
+                  style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center' }}
+                >
+                  <Icon size={17} strokeWidth={isActive ? 2.4 : 1.75} />
+                </motion.div>
+                <AnimatePresence>
+                  {isActive && (
+                    <motion.span
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: 'auto' }}
+                      exit={{ opacity: 0, width: 0 }}
+                      transition={{ duration: 0.16 }}
+                      style={{ position: 'relative', zIndex: 1, fontSize: 11, fontWeight: 800, color: '#1d4ed8', whiteSpace: 'nowrap', overflow: 'hidden', letterSpacing: '-0.2px' }}
+                    >
+                      {label}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            );
+          })}
+        </div>
+      </LayoutGroup>
+    </nav>
+  );
+}
+
+export default function BottomNav(props: BottomNavProps) {
+  return (
+    <>
+      <div className="md:hidden"><PillNav {...props} /></div>
+      <div className="hidden md:block"><DesktopPillNav {...props} /></div>
+    </>
+  );
+}

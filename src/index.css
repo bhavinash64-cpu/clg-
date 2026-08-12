@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap');
+@import './styles/tokens.css';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card: var(--color-card);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+  --font-sans: var(--font-sans);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+}
+
+/* ─── BASE ─── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  input, textarea, select, button {
+    font-family: inherit;
+  }
+}
+
+/* ─── SCROLLBAR HIDE ─── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── MOMENTUM SCROLL ─── */
+.scroll-view {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scroll-behavior: auto;
+}
+
+/* ─── PRESS HAPTIC ─── */
+.press {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 140ms ease;
+  will-change: transform;
+}
+.press:active { transform: scale(0.985); opacity: 0.9; }
+
+/* Remove unnecessary animations for consistency */
+.breathe, .float, .shimmer, .pulse-dot {
+  animation: none !important;
+}
+
+/* Clean up card shadows - use utility classes instead */
+.card-xs    { box-shadow: var(--shadow-sm); }
+.card-sm    { box-shadow: var(--shadow-sm); }
+.card-md    { box-shadow: var(--shadow); }
+.card-lg    { box-shadow: var(--shadow-md); }
+.card-xl    { box-shadow: var(--shadow-lg); }
+
+/* Clean up glow effects */
+.glow-blue, 
+.glow-blue-sm,
+.glow-green,
+.glow-red {
+  box-shadow: none;
+}
+
+/* Clean up gradient fills - use semantic approach instead */
+.grad-blue,
+.grad-green,
+.grad-purple,
+.grad-orange,
+.grad-red,
+.grad-teal,
+.grad-amber {
+  background: var(--color-card);
+}
+
+/* Glass effects - only for navigation */
+.glass {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.22);
+}
+.glass-white {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.85);
+}
+
+/* Navigation shadow */
+.nav-shadow {
+  box-shadow:
+    0 20px 60px rgba(10,15,30,0.12),
+    0 8px 24px rgba(10,15,30,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* Section heading */
+.h-section {
+  font-size: var(--text-section-title);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -0.5px;
+  color: var(--color-foreground);
+}
+.h-page {
+  font-size: var(--text-page-title);
+  font-weight: var(--weight-black);
+  letter-spacing: -0.8px;
+  color: var(--color-foreground);
+}
